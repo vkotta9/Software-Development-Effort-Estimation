@@ -1,0 +1,56 @@
+{
+  "china": {
+    "features": [
+      "AFP",
+      "Deleted",
+      "PDR_AFP",
+      "Resource",
+      "Dev.Type"
+    ],
+    "cv_mae": 766.6,
+    "subsets_tried": 448
+  },
+  "cocomo81": {
+    "features": [
+      "RELY",
+      "DATA",
+      "STOR",
+      "VIRT",
+      "TURN",
+      "ACAP",
+      "VEXP",
+      "MODP",
+      "LOC"
+    ],
+    "cv_mae": 70.58,
+    "subsets_tried": 437
+  },
+  "maxwell": {
+    "features": [
+      "Syear",
+      "App",
+      "Dba",
+      "Source",
+      "T01",
+      "T04",
+      "T07",
+      "T08",
+      "T14",
+      "Duration",
+      "Size",
+      "Time"
+    ],
+    "cv_mae": 3533.08,
+    "subsets_tried": 850
+  },
+  "desharnais": {
+    "features": [
+      "ManagerExp",
+      "Length",
+      "Entities",
+      "Language"
+    ],
+    "cv_mae": 2139.98,
+    "subsets_tried": 235
+  }
+}

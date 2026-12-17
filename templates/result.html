@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Estimated effort{% endblock %}
+{% block body_class %}page-result{% endblock %}
+{% block content %}
+<div class="result mx-auto">
+  <h1 class="h4">Estimated effort</h1>
+  {% if effort > 0 %}
+  <p class="effort">{{ '{:,.0f}'.format(effort) if effort >= 10 else '{:,.1f}'.format(effort) }} <span>{{ ds.unit }}</span></p>
+  {% else %}
+  <p>The model can't give a sensible estimate for these values: its answer came out at or below zero. This happens with very small projects.</p>
+  {% endif %}
+  {% if outside %}
+  <p class="warn">Less reliable: {{ outside|join(', ') }} {{ 'is' if outside|length == 1 else 'are' }} outside the range of the projects the model learned from.</p>
+  {% endif %}
+  <p class="note">Stacking model trained on the {{ ds.title }} dataset. Random forest, gradient boosting, XGBoost, elastic net and KNN feed a linear regression.</p>
+  <a class="btn btn-light" href="{{ url_for('predict', key=ds.key) }}">Estimate another project</a>
+  <a class="btn btn-link" href="{{ url_for('home') }}">Home</a>
+</div>
+{% endblock %}

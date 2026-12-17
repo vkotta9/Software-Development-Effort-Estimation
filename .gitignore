@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+models/
+results/ga_features_quick.json
+.DS_Store

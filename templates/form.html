@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ ds.title }} effort prediction{% endblock %}
+{% block body_class %}page-form{% endblock %}
+{% block content %}
+<h1 class="h2 text-center mb-4">{{ ds.title }} effort prediction</h1>
+<form method="post" class="form-narrow" novalidate>
+  <div class="form-row">
+    {% for f in ds.fields %}
+    {% set low, high = ranges[f.name] %}
+    {% set bad = errors.get(f.name) %}
+    <div class="form-group {{ 'col-md-6' if ds.fields|length > 6 else 'col-12' }}">
+      <label for="{{ f.name }}">{{ f.label }}</label>
+      {% if f.choices %}
+      <select class="custom-select {{ 'is-invalid' if bad }}" id="{{ f.name }}" name="{{ f.name }}">
+        {% for value, text in f.choices %}
+        <option value="{{ value }}" {{ 'selected' if form.get(f.name) == value|string }}>{{ text }}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      <input class="form-control {{ 'is-invalid' if bad }}" id="{{ f.name }}" name="{{ f.name }}" type="number" min="0" step="any" value="{{ form.get(f.name, '') }}" aria-describedby="{{ f.name }}-help">
+      {% endif %}
+      {% if bad %}<div class="invalid-feedback">{{ bad }}</div>{% endif %}
+      {% if not f.choices %}
+      <small class="form-text" id="{{ f.name }}-help">{{ f.help }}{{ '. ' if f.help }}Past projects: {{ '{:,.10g}'.format(low) }} to {{ '{:,.10g}'.format(high) }}</small>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <button class="btn btn-primary btn-block">Estimate effort</button>
+  <p class="text-center mt-3"><a href="{{ url_for('home') }}">Choose another dataset</a></p>
+</form>
+{% endblock %}

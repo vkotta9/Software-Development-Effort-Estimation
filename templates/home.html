@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<h1 class="text-center mb-5">Software project effort prediction</h1>
+<div class="row align-items-center">
+  <form class="col-md-6 mb-4" action="{{ url_for('home') }}">
+    <fieldset>
+      <legend>Choose a dataset</legend>
+      {% for ds in datasets %}
+      <div class="custom-control custom-radio mb-3">
+        <input class="custom-control-input" type="radio" name="dataset" id="{{ ds.key }}" value="{{ ds.key }}" {{ 'checked' if loop.first }}>
+        <label class="custom-control-label" for="{{ ds.key }}">{{ ds.title }}<small class="d-block">{{ ds.about }}</small></label>
+      </div>
+      {% endfor %}
+    </fieldset>
+    <button class="btn btn-success px-4">Next</button>
+  </form>
+  <div class="col-md-6">
+    <p class="intro mb-0">Effort estimation predicts how much work a software project will take before it is built. Pick the dataset closest to your own project: the estimate comes from a stacked model trained on that dataset's past projects.</p>
+  </div>
+</div>
+{% endblock %}
